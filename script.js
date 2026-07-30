@@ -6,7 +6,7 @@ const CONFIG = {
 	gravity: 0.015,
 	jumpPower: 0.35,
 	baseSpeed: 0.2,
-	speedInc: 0.0001,
+	speedInc: 0.00001,
 	floorLength: 400,
 	fogDensity: 0.02
 };
@@ -32,9 +32,6 @@ const uiStart = document.getElementById("start-screen");
 const uiGameOver = document.getElementById("game-over-screen");
 
 let scene,camera,renderer,player,floorGroups = [];
-let decorationMeshType, obstacleMeshType;
-
-
 const THEMES = [
 	{
 		name: "Background",
@@ -126,7 +123,7 @@ function createObstacleMesh() {
 }
 
 function createDecorationMesh() {
-	// Trees or Pillars
+	// Trees
 	const group = new THREE.Group();
 	const trunkMat = new THREE.MeshStandardMaterial({color: 0x5d4037,flatShading: true});
 	const trunkGeo = new THREE.CylinderGeometry(0.2, 0.3, 1.5, 5);
@@ -166,7 +163,7 @@ function spawnRow() {
 		worldObjects.push({ mesh: deco, type: "decor" });
 	}
 
-	// Obstacle Logic
+	
 	// Chance to spawn obstacle
 	if (Math.random() > 0.3) {//70 percent empty chance
 		// Pick lane
@@ -194,13 +191,13 @@ function startGame() {
 		theme:Theme()
 	};
 
-	// UI
+	
 	uiStart.classList.add("hidden");
 	uiGameOver.classList.add("hidden");
 	uiScore.classList.remove("hidden");
 	Score.innerText = "0";
 
-	// Environment Setup
+	// Environment 
 	scene.background = new THREE.Color(state.theme.sky);
 	scene.fog = new THREE.Fog(state.theme.sky, 10, 50);
 
@@ -282,7 +279,7 @@ function animate() {
 	// Spawn World
 	spawnTimer += state.speed;
 	if (spawnTimer > 3) {
-		// Distance between rows
+		
 		spawnRow();
 		spawnTimer = 0;
 	}
