@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOOD GAME</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container"></div>
+
+<div id="ui-layer">
+	<div id="score-display" class="hidden">SCORE: <span id="score">0</span>
+    </div>
+	<div id="instructions">
+		How To Play:<br><br>
+		<span class="key">←</span> <span class="key">→</span> MOVE<br><br>
+		<span class="key">↑</span> JUMP
+	</div>
+
+	<div id="start-screen" class="center-screen">
+		<h1 class="title">SQuary Cube</h1>
+		<br>
+		<button id="start-btn">START ROLLING</button>
+	</div>
+
+	<div id="game-over-screen" class="center-screen hidden">
+		<h1 class="title">GAME OVER</h1>
+		<p class="subtitle">SCORE: <span id="final-score">0</span></p>
+		<button id="restart-btn">TRY AGAIN</button>
+	</div>
+</div>
+
+<!-- Scripts -->
+<!-- Using ES Modules for Three.js -->
+<script type="importmap">
+	{
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
